@@ -7,6 +7,8 @@ module alu_test();
     wire [7:0] alu_res;
     wire cmp_res;
     
+    integer errors = 0;
+    
     alu dut(
         .a(a),
         .b(b),
@@ -14,8 +16,6 @@ module alu_test();
         .alu_res(alu_res),
         .cmp_res(cmp_res)
     );
-    
-    integer errors = 0;
     
     task check(input reg [7:0] exp_res, input reg exp_cmp);
         begin
@@ -65,7 +65,7 @@ module alu_test();
         if(errors == 0)
             $display("OK");
         else
-            $display("LICZBA BLEDOW: %0d", errors);
+            $display("ERRORS: %0d", errors);
         $finish;
     end      
 endmodule
