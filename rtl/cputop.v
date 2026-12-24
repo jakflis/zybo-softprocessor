@@ -1,7 +1,9 @@
 `timescale 1ns / 1ps
 
 module cputop(
-    input wire clk
+    input wire clk,
+    input wire [7:0] gpi,
+    output wire [7:0] gpo
     );
     
     reg rst = 1'b1;
@@ -74,16 +76,16 @@ module cputop(
         .d_op(d_op),
         .rx_op(rx_op),
         .ry_op(ry_op),
+        .gpi(gpi),
         .pc_addr(pc_addr),
         .rx_data(rx_data),
-        .ry_data(ry_data)
+        .ry_data(ry_data),
+        .gpo(gpo)
     );
     
     i_mem instr_memory (
         .address(pc_addr),
         .data(instr)
     );
-    
-    
     
 endmodule

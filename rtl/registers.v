@@ -8,15 +8,19 @@ module registers(
     input wire [2:0] d_op,
     input wire [2:0] rx_op,
     input wire [2:0] ry_op,
+    input wire [7:0] gpi,
     output reg [7:0] pc_addr,
     output reg [7:0] rx_data,
-    output reg [7:0] ry_data
+    output reg [7:0] ry_data,
+    output wire [7:0] gpo
     );
     
-    reg [7:0] r0, r1, r2, r3, r4, r5;
+    reg [7:0] r0, r1, r2, r3, r4;
     wire [7:0] r6, r7;
+    assign gpo = r4;
     assign r6 = 8'b0;
     assign r7 = pc_addr;
+    
     
     always @(posedge clk) begin : reg_write
         if (rst) begin
@@ -25,7 +29,6 @@ module registers(
             r2 <= 8'b0;
             r3 <= 8'b0;
             r4 <= 8'b0;
-            r5 <= 8'b0;
             pc_addr <= 8'b0;
         end else begin
             pc_addr <= pc_nxt;
@@ -40,8 +43,6 @@ module registers(
                     r3 <= rd_data;
                 3'b100:
                     r4 <= rd_data;
-                3'b101:
-                    r5 <= rd_data;
                 default: ;
             endcase
         end 
@@ -60,7 +61,7 @@ module registers(
             3'b100:
                 rx_data = r4;
             3'b101:
-                rx_data = r5;
+                rx_data = gpi;
             3'b110:
                 rx_data = r6;
             3'b111:
@@ -83,7 +84,7 @@ module registers(
             3'b100:
                 ry_data = r4;
             3'b101:
-                ry_data = r5;
+                ry_data = gpi;
             3'b110:
                 ry_data = r6;
             3'b111:
