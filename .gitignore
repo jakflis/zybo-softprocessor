@@ -6,6 +6,7 @@
 *.gen/
 .Xil/
 *.runs/
+*.srcs/
 
 *.xpr
 *.jou
