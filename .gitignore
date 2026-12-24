@@ -7,7 +7,9 @@
 .Xil/
 *.runs/
 *.srcs/
+boards/zybo_z7/zybo_design/
 
+*.xsa
 *.xpr
 *.jou
 *.log
